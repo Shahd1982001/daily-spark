@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'extra_translations.dart';
 
 /// gettext-style translations: the English source string is the lookup key.
 ///
@@ -14,6 +15,21 @@ class Strings {
 
   static bool get isRtl => locale.languageCode == 'ar';
 
+  static String codeFor(Locale locale) => locale.languageCode == 'zh'
+      ? (locale.scriptCode == 'Hant' || locale.countryCode == 'TW' || locale.countryCode == 'HK' ? 'zhHant' : 'zhHans')
+      : locale.languageCode;
+
+  static const languageNames = <String, String>{
+    'en': 'English', 'ar': 'العربية', 'fr': 'Français', 'es': 'Español',
+    'de': 'Deutsch', 'ru': 'Русский', 'zhHans': '简体中文', 'zhHant': '繁體中文',
+  };
+
+  static const supportedLocales = <Locale>[
+    Locale('en'), Locale('ar'), Locale('fr'), Locale('es'), Locale('de'), Locale('ru'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ];
+
   /// Language codes that currently have translations.
   static List<String> get available => _maps.keys.toList()..insert(0, 'en');
 
@@ -22,7 +38,7 @@ class Strings {
       Map.unmodifiable(_maps[code] ?? const <String, String>{});
 
   static String tr(String key, [Map<String, String>? args]) {
-    var s = _maps[locale.languageCode]?[key] ?? key;
+    var s = _maps[codeFor(locale)]?[key] ?? key;
     if (args != null) {
       args.forEach((k, v) => s = s.replaceAll('{$k}', v));
     }
@@ -31,6 +47,7 @@ class Strings {
 
   static const _maps = <String, Map<String, String>>{
     'ar': _ar,
+    ...extraTranslations,
   };
 
   // ── العربية ────────────────────────────────────────────────────────────────

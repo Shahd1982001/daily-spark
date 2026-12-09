@@ -11,7 +11,7 @@ class HabitTranslation {
   static final Map<String, Future<String>> _pending = {};
   static final Map<String, String> _cache = {};
   static final Map<String, DateTime> _retryAfter = {};
-  static const _languages = {'en', 'ar', 'fr', 'es', 'ru', 'zh'};
+  static const _languages = {'en', 'ar', 'fr', 'es', 'de', 'ru', 'zh', 'zh-CN', 'zh-TW'};
 
   /// Replaced by a deterministic fake in tests.
   static Future<http.Response> Function(Uri) request = http.get;

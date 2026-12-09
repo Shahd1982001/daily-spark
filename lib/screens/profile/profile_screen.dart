@@ -251,9 +251,7 @@ class ProfileScreen extends ConsumerWidget {
                               icon: Icons.translate_rounded,
                               title: 'Language',
                               height: 69,
-                              value: Strings.locale.languageCode == 'ar'
-                                  ? 'العربية'
-                                  : 'English',
+                              value: Strings.languageNames[Strings.codeFor(Strings.locale)] ?? 'English',
                               onTap: onLanguage,
                             ),
                           ],

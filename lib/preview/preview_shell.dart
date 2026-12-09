@@ -646,8 +646,14 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     const options = [
       ('en', 'English', 'English'),
       ('ar', 'العربية', 'Arabic'),
+      ('fr', 'Français', 'French'),
+      ('es', 'Español', 'Spanish'),
+      ('de', 'Deutsch', 'German'),
+      ('ru', 'Русский', 'Russian'),
+      ('zhHans', '简体中文', 'Simplified Chinese'),
+      ('zhHant', '繁體中文', 'Traditional Chinese'),
     ];
-    final current = ref.read(localeProvider).languageCode;
+    final current = Strings.codeFor(ref.read(localeProvider));
     await showModalBottomSheet<void>(
       context: _navKey.currentContext!,
       backgroundColor: Colors.transparent,
@@ -657,6 +663,8 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
           color: p.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.85),
+        child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -679,6 +687,7 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
                       Expanded(
                         child: figmaText(native,
                             size: 15,
+                            translate: false,
                             weight: current == code
                                 ? FontWeight.w700
                                 : FontWeight.w400,
@@ -698,6 +707,7 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
               ),
             ),
           ],
+        ),
         ),
       ),
     );
@@ -857,7 +867,7 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       navigatorKey: _navKey,
       navigatorObservers: [_petObserver],
       locale: ref.watch(localeProvider),
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: Strings.supportedLocales,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

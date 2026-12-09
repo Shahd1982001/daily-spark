@@ -13,7 +13,10 @@ class HabitSentence extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final language = Localizations.maybeLocaleOf(context)?.languageCode ?? Strings.locale.languageCode;
+    final locale = Localizations.maybeLocaleOf(context) ?? Strings.locale;
+      final language = locale.languageCode == 'zh'
+          ? (Strings.codeFor(locale) == 'zhHant' ? 'zh-TW' : 'zh-CN')
+          : locale.languageCode;
     return FutureBuilder<String>(
       key: ValueKey((title, language)),
       future: HabitTranslation.translate(title, language),

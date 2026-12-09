@@ -68,7 +68,10 @@ Widget figmaText(
 }) {
   if (translateHabit) {
     return Builder(builder: (context) {
-      final language = Localizations.maybeLocaleOf(context)?.languageCode ?? Strings.locale.languageCode;
+      final locale = Localizations.maybeLocaleOf(context) ?? Strings.locale;
+      final language = locale.languageCode == 'zh'
+          ? (Strings.codeFor(locale) == 'zhHant' ? 'zh-TW' : 'zh-CN')
+          : locale.languageCode;
       return FutureBuilder<String>(
         key: ValueKey((rawText, language)),
         future: HabitTranslation.translate(rawText, language),

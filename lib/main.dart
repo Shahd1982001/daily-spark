@@ -48,7 +48,7 @@ class _AppBootstrap extends ConsumerWidget {
       Strings.locale = locale;
       return MaterialApp(
         locale: locale,
-        supportedLocales: const [Locale('en'), Locale('ar')],
+        supportedLocales: Strings.supportedLocales,
         localizationsDelegates: const [GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
         home: Scaffold(
