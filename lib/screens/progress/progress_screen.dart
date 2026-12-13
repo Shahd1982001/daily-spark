@@ -6,13 +6,15 @@ import 'package:daily_spark/design_system/theme/spark_palette.dart';
 
 import 'package:daily_spark/design_system/widgets/app_bottom_nav.dart';
 import 'package:daily_spark/design_system/widgets/app_top_bar.dart';
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 import 'package:daily_spark/screens/progress/widgets/consistency_row.dart';
 import 'package:daily_spark/screens/progress/widgets/milestone_card.dart';
 import 'package:daily_spark/screens/progress/widgets/momentum_hero_card.dart';
 import 'package:daily_spark/screens/progress/widgets/streak_card.dart';
 import 'package:daily_spark/screens/progress/widgets/weekly_rhythm_card.dart';
-import 'package:daily_spark/screens/home/widgets/habit_card_style.dart' show habitIcon, habitAccentColours;
+import 'package:daily_spark/screens/home/widgets/habit_card_style.dart'
+    show habitIcon, habitAccentColours;
 import 'package:daily_spark/state/habit_providers.dart';
 import 'package:daily_spark/state/progress_providers.dart';
 
@@ -54,7 +56,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     final streak = ref.watch(bestHabitStreakProvider);
     final best = ref.watch(personalBestProvider);
     final rangeIndex = ProgressRange.values.indexOf(range);
-    final hasHabits = ref.watch(habitsProvider).valueOrNull?.habits.isNotEmpty ?? false;
+    final hasHabits =
+        ref.watch(habitsProvider).valueOrNull?.habits.isNotEmpty ?? false;
 
     return Scaffold(
       backgroundColor: p.canvas,
@@ -111,11 +114,11 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                 child: AppBottomNav(
                   scale: s,
                   selectedIndex: 2,
-                height: 62,
-                horizontalPadding: 13,
-                selectedWidth: 108,
-                selectedHeight: 36,
-                labelSize: 12,
+                  height: 62,
+                  horizontalPadding: 13,
+                  selectedWidth: 108,
+                  selectedHeight: 36,
+                  labelSize: 12,
                   iconSize: 21,
                   frosted: true,
                   icons: const [
@@ -174,16 +177,20 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.bolt_rounded,
-                        size: 11 * s, color: p.emberDeep),
+                    Icon(Icons.bolt_rounded, size: 11 * s, color: p.emberDeep),
                     SizedBox(width: 4 * s),
-                    figmaText(
-                      'Momentum Active',
-                      size: 10 * s,
-                      weight: FontWeight.w600,
-                      letterSpacing: 0.4 * s,
-                      lineHeight: 12 * s,
-                      color: p.onEmberSoft,
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: figmaText(
+                          'Momentum Active',
+                          size: 10 * s,
+                          weight: FontWeight.w600,
+                          letterSpacing: 0.4 * s,
+                          lineHeight: 12 * s,
+                          color: p.onEmberSoft,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -215,7 +222,9 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   borderRadius: BorderRadius.circular(999 * s),
                   border: p.dark
                       ? Border.all(
-                          color: p.bone.withValues(alpha: 0.35), width: 1 * s)
+                          color: p.bone.withValues(alpha: 0.35),
+                          width: 1 * s,
+                        )
                       : null,
                 ),
                 child: Row(
@@ -224,9 +233,9 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       if (i > 0) SizedBox(width: 8 * s),
                       Expanded(
                         child: GestureDetector(
-                          onTap: () => ref
-                              .read(progressRangeProvider.notifier)
-                              .state = ProgressRange.values[i],
+                          onTap: () =>
+                              ref.read(progressRangeProvider.notifier).state =
+                                  ProgressRange.values[i],
                           behavior: HitTestBehavior.opaque,
                           child: Container(
                             height: 28 * s,
@@ -274,8 +283,11 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   top: 0,
                   child: Row(
                     children: [
-                      Icon(Icons.bar_chart_rounded,
-                          size: 14 * s, color: p.emberDeep),
+                      Icon(
+                        Icons.bar_chart_rounded,
+                        size: 14 * s,
+                        color: p.emberDeep,
+                      ),
                       SizedBox(width: 8 * s),
                       figmaText(
                         'Weekly Rhythm',
@@ -367,8 +379,11 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   top: 0,
                   child: Row(
                     children: [
-                      Icon(Icons.local_fire_department_rounded,
-                          size: 17 * s, color: p.emberDeep),
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 17 * s,
+                        color: p.emberDeep,
+                      ),
                       SizedBox(width: 8 * s),
                       figmaText(
                         'Habit Consistency',
@@ -430,9 +445,9 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               scale: s,
               title: rows[i].habit.title,
               subtitle: tr('{completed} of {scheduled} days completed', {
-                    'completed': '${rows[i].completed}',
-                    'scheduled': '${rows[i].scheduled}',
-                  }),
+                'completed': '${rows[i].completed}',
+                'scheduled': '${rows[i].scheduled}',
+              }),
               percent: '${rows[i].percent}%',
               accent: habitAccentColours(rows[i].habit.accent).$1,
               fill: habitAccentColours(rows[i].habit.accent).$1,

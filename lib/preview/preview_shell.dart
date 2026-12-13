@@ -1,15 +1,19 @@
 import 'package:daily_spark/config/feature_flags.dart';
+
 import 'dart:convert';
+
 import 'package:daily_spark/data/services/reminder_notifications.dart';
 import 'package:daily_spark/data/services/reminder_plan.dart';
 import 'package:daily_spark/state/avatar_provider.dart';
 import 'package:daily_spark/state/spark_alert_preference.dart';
 import 'package:daily_spark/design_system/widgets/spark_mascot.dart';
 import 'package:daily_spark/design_system/widgets/spark_pet.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:image_picker/image_picker.dart';
 import 'package:daily_spark/state/calendar_day_provider.dart';
 import 'package:daily_spark/l10n/habit_sentence.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -28,7 +32,8 @@ import 'package:daily_spark/screens/profile/profile_screen.dart';
 import 'package:daily_spark/screens/progress/progress_screen.dart';
 import 'package:daily_spark/screens/sign_up/sign_up_screen.dart';
 import 'package:daily_spark/screens/welcome/welcome_screen.dart';
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 import 'package:daily_spark/state/add_habit_providers.dart';
 import 'package:daily_spark/state/habit_providers.dart';
 import 'package:daily_spark/state/details_providers.dart';
@@ -75,23 +80,35 @@ class _PetNavigatorObserver extends NavigatorObserver {
   final ValueNotifier<bool> visible;
   final _popups = <Route<dynamic>>{};
   bool disposed = false;
-  void _update() { if (!disposed) visible.value = _popups.isNotEmpty; }
+  void _update() {
+    if (!disposed) visible.value = _popups.isNotEmpty;
+  }
+
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    if (route is PopupRoute) { _popups.add(route); _update(); }
+    if (route is PopupRoute) {
+      _popups.add(route);
+      _update();
+    }
   }
+
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (_popups.remove(route)) _update();
   }
+
   @override
   void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (_popups.remove(route)) _update();
   }
-  void dispose() { disposed = true; }
+
+  void dispose() {
+    disposed = true;
+  }
 }
 
-class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBindingObserver {
+class _PreviewShellState extends ConsumerState<PreviewShell>
+    with WidgetsBindingObserver {
   final _reminderNotifications = ReminderNotifications();
   Timer? _reminderTimer;
   String? _reminderFingerprint;
@@ -134,18 +151,18 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       int.tryParse(Uri.base.queryParameters[key] ?? '') ?? fallback;
 
   static _Stage _initialStage() => switch (_param('s')) {
-        'onboarding' => _Stage.onboarding,
-        'welcome' => _Stage.welcome,
-        'login' => _Stage.login,
-        'signup' => _Stage.signUp,
-        'home' => _Stage.home,
-        'habits' => _Stage.habits,
-        'details' => _Stage.habitDetails,
-        'add' => _Stage.addHabit,
-        'progress' => _Stage.progress,
-        'profile' => _Stage.profile,
-        _ => _Stage.splash,
-      };
+    'onboarding' => _Stage.onboarding,
+    'welcome' => _Stage.welcome,
+    'login' => _Stage.login,
+    'signup' => _Stage.signUp,
+    'home' => _Stage.home,
+    'habits' => _Stage.habits,
+    'details' => _Stage.habitDetails,
+    'add' => _Stage.addHabit,
+    'progress' => _Stage.progress,
+    'profile' => _Stage.profile,
+    _ => _Stage.splash,
+  };
 
   @override
   void initState() {
@@ -189,7 +206,14 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     _popupOpen.dispose();
     _reminderTimer?.cancel();
     _timer?.cancel();
-    for (final c in [_loginEmail, _loginPass, _suName, _suEmail, _suPass, _suConfirm]) {
+    for (final c in [
+      _loginEmail,
+      _loginPass,
+      _suName,
+      _suEmail,
+      _suPass,
+      _suConfirm,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -221,7 +245,6 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     if (id != null) _editHabit(id);
   }
 
-
   /// True for the screens that form the app's navigation spine.
   static const _mainStages = {
     _Stage.home,
@@ -249,7 +272,8 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   void _back() {
     _timer?.cancel();
     setState(
-        () => _stage = _history.isEmpty ? _Stage.habits : _history.removeLast());
+      () => _stage = _history.isEmpty ? _Stage.habits : _history.removeLast(),
+    );
   }
 
   /// Tapping the already-selected bottom-nav tab does nothing.
@@ -260,8 +284,7 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     final email = _loginEmail.text;
     final pass = _loginPass.text;
     final emailError = validateEmail(email);
-    final passError =
-        pass.isEmpty ? 'Please enter your password' : null;
+    final passError = pass.isEmpty ? 'Please enter your password' : null;
     if (emailError != null || passError != null) {
       setState(() {
         _loginEmailError = emailError;
@@ -300,9 +323,11 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     final nameError = validateName(name);
     final emailError = validateEmail(email);
     final passError = validatePassword(pass);
-    final confirmError =
-        pass == confirm ? null : 'The passwords do not match';
-    if (nameError != null || emailError != null || passError != null || confirmError != null) {
+    final confirmError = pass == confirm ? null : 'The passwords do not match';
+    if (nameError != null ||
+        emailError != null ||
+        passError != null ||
+        confirmError != null) {
       setState(() {
         _suNameError = nameError;
         _suEmailError = emailError;
@@ -311,7 +336,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       });
       return;
     }
-    final error = await ref.read(authProvider.notifier).signUp(
+    final error = await ref
+        .read(authProvider.notifier)
+        .signUp(
           name: name,
           email: email,
           password: pass,
@@ -360,26 +387,45 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   Future<void> _offerSparkAlerts({bool force = false}) async {
     if (ref.read(demoModeProvider) != DemoMode.none) return;
     try {
-      final preference = await ref.read(sparkAlertPreferenceProvider.notifier).load();
+      final preference = await ref
+          .read(sparkAlertPreferenceProvider.notifier)
+          .load();
       if (!mounted || (preference.chosen && !force)) return;
       final ctx = _navKey.currentContext;
       if (ctx == null) return;
-      final answer = await showDialog<bool>(context: ctx, barrierDismissible: false,
+      final answer = await showDialog<bool>(
+        context: ctx,
+        barrierDismissible: false,
         builder: (dialogContext) => AlertDialog(
           title: Text(tr('Would you like Spark late alerts?')),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            const SparkMascot(size: 90),
-            const SizedBox(height: 12),
-            Text(tr('Spark stays on Home either way. Late alerts are still being prepared and are not active yet.')),
-          ]),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SparkMascot(size: 90),
+              const SizedBox(height: 12),
+              Text(
+                tr(
+                  'Spark stays on Home either way. Late alerts are still being prepared and are not active yet.',
+                ),
+              ),
+            ],
+          ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(tr('Not now'))),
-            FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(tr('Yes, when ready'))),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(tr('Not now')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(tr('Yes, when ready')),
+            ),
           ],
-        ));
+        ),
+      );
       if (!mounted || answer == null) return;
       await ref.read(sparkAlertPreferenceProvider.notifier).choose(answer);
-      if (mounted && !answer) _toast('You can change this later in Profile, under Preferences.');
+      if (mounted && !answer)
+        _toast('You can change this later in Profile, under Preferences.');
     } catch (_) {
       if (mounted) _toast('Could not save your choice. Please try again.');
     }
@@ -407,7 +453,8 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   /// Copies the app link (real share for now; the OS share sheet comes later).
   Future<void> _shareApp() async {
     await Clipboard.setData(
-        const ClipboardData(text: 'https://shahd1982001.github.io/daily-spark/'));
+      const ClipboardData(text: 'https://shahd1982001.github.io/daily-spark/'),
+    );
     if (mounted) _toast('Link copied ✦');
   }
 
@@ -416,15 +463,22 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   Future<void> _savePickedPhoto(XFile file) async {
     try {
       if (await file.length() > AvatarController.maxBytes) {
-        if (mounted) _toast('Photo is too large. Please choose a smaller image.');
+        if (mounted)
+          _toast('Photo is too large. Please choose a smaller image.');
         return;
       }
       final bytes = await file.readAsBytes();
       if (!mounted) return;
       final ok = await ref.read(avatarProvider.notifier).save(bytes);
-      if (mounted) _toast(ok ? 'Profile photo updated ✦' : 'Could not save this photo. Please try another image.');
+      if (mounted)
+        _toast(
+          ok
+              ? 'Profile photo updated ✦'
+              : 'Could not save this photo. Please try another image.',
+        );
     } catch (_) {
-      if (mounted) _toast('Could not open photos. Please check permission and try again.');
+      if (mounted)
+        _toast('Could not open photos. Please check permission and try again.');
     }
   }
 
@@ -448,35 +502,78 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     final choice = await showModalBottomSheet<String>(
       context: _navKey.currentContext!,
       backgroundColor: p.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) => SafeArea(child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          figmaText('Profile photo', size: 18, weight: FontWeight.w700, color: p.ink),
-          const SizedBox(height: 4),
-          figmaText('Your photo is stored on this device.', size: 13, weight: FontWeight.w400, color: p.body),
-          const SizedBox(height: 12),
-          ListTile(leading: Icon(Icons.photo_library_outlined, color: p.ember),
-            title: figmaText('Choose photo', size: 15, weight: FontWeight.w600, color: p.ink),
-            onTap: () => Navigator.pop(ctx, 'choose')),
-          if (hasPhoto) ListTile(leading: Icon(Icons.delete_outline_rounded, color: p.error),
-            title: figmaText('Remove photo', size: 15, weight: FontWeight.w600, color: p.error),
-            onTap: () => Navigator.pop(ctx, 'remove')),
-        ]),
-      )),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              figmaText(
+                'Profile photo',
+                size: 18,
+                weight: FontWeight.w700,
+                color: p.ink,
+              ),
+              const SizedBox(height: 4),
+              figmaText(
+                'Your photo is stored on this device.',
+                size: 13,
+                weight: FontWeight.w400,
+                color: p.body,
+              ),
+              const SizedBox(height: 12),
+              ListTile(
+                leading: Icon(Icons.photo_library_outlined, color: p.ember),
+                title: figmaText(
+                  'Choose photo',
+                  size: 15,
+                  weight: FontWeight.w600,
+                  color: p.ink,
+                ),
+                onTap: () => Navigator.pop(ctx, 'choose'),
+              ),
+              if (hasPhoto)
+                ListTile(
+                  leading: Icon(Icons.delete_outline_rounded, color: p.error),
+                  title: figmaText(
+                    'Remove photo',
+                    size: 15,
+                    weight: FontWeight.w600,
+                    color: p.error,
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'remove'),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
     if (!mounted || choice == null) return;
     if (choice == 'remove') {
       final ok = await ref.read(avatarProvider.notifier).remove();
-      if (mounted) _toast(ok ? 'Profile photo removed' : 'Could not remove the photo. Please try again.');
+      if (mounted)
+        _toast(
+          ok
+              ? 'Profile photo removed'
+              : 'Could not remove the photo. Please try again.',
+        );
       return;
     }
     try {
-      final file = await ImagePicker().pickImage(source: ImageSource.gallery,
-          maxWidth: 512, maxHeight: 512, imageQuality: 75);
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 512,
+        maxHeight: 512,
+        imageQuality: 75,
+      );
       if (file != null) await _savePickedPhoto(file);
     } catch (_) {
-      if (mounted) _toast('Could not open photos. Please check permission and try again.');
+      if (mounted)
+        _toast('Could not open photos. Please check permission and try again.');
     }
   }
 
@@ -490,7 +587,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   }
 
   void _queueReminderSync() {
-    if (!ReminderNotifications.supported || ref.read(demoModeProvider) != DemoMode.none) return;
+    if (!ReminderNotifications.supported ||
+        ref.read(demoModeProvider) != DemoMode.none)
+      return;
     _reminderTimer?.cancel();
     _reminderTimer = Timer(const Duration(milliseconds: 300), () async {
       if (!mounted) return;
@@ -500,24 +599,41 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       final habits = snapshot.habits;
       final rules = buildReminderPlan(habits, enabled: settings.remindersOn);
       final locale = ref.read(localeProvider).languageCode;
-      final fingerprint = jsonEncode([settings.remindersOn, locale,
-        for (final r in rules) [r.habitId, r.weekday, r.hour, r.minute,
-          habits.where((h) => h.id == r.habitId).first.title]]);
+      final fingerprint = jsonEncode([
+        settings.remindersOn,
+        locale,
+        for (final r in rules)
+          [
+            r.habitId,
+            r.weekday,
+            r.hour,
+            r.minute,
+            habits.where((h) => h.id == r.habitId).first.title,
+          ],
+      ]);
       if (fingerprint == _reminderFingerprint) return;
       _reminderFingerprint = fingerprint;
-      final result = await _reminderNotifications.sync(habits, enabled: settings.remindersOn, language: locale);
+      final result = await _reminderNotifications.sync(
+        habits,
+        enabled: settings.remindersOn,
+        language: locale,
+      );
       if (!mounted) return;
-      if (result == ReminderResult.failed || result == ReminderResult.limitExceeded) {
+      if (result == ReminderResult.failed ||
+          result == ReminderResult.limitExceeded) {
         _reminderFingerprint = null; // allow a retry on the next change/resume
-        _toast(result == ReminderResult.limitExceeded
-            ? 'Too many reminders for this iPhone; none were scheduled. Reduce reminder days or habits.'
-            : 'Could not schedule reminders. Please try again.');
+        _toast(
+          result == ReminderResult.limitExceeded
+              ? 'Too many reminders for this iPhone; none were scheduled. Reduce reminder days or habits.'
+              : 'Could not schedule reminders. Please try again.',
+        );
       }
     });
   }
 
   Future<void> _enableReminders() async {
-    if (!ReminderNotifications.supported || ref.read(demoModeProvider) != DemoMode.none) {
+    if (!ReminderNotifications.supported ||
+        ref.read(demoModeProvider) != DemoMode.none) {
       _toast('Reminders are available in the mobile app, not this preview.');
       return;
     }
@@ -526,7 +642,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     await ref.read(settingsProvider.notifier).setReminders(granted);
     if (!mounted) return;
     if (!granted) {
-      _toast('Notifications are off. Allow them in your device settings to receive reminders.');
+      _toast(
+        'Notifications are off. Allow them in your device settings to receive reminders.',
+      );
     }
     _reminderFingerprint = null;
     _queueReminderSync();
@@ -565,14 +683,20 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                figmaText('Personal Details',
-                    size: 18, weight: FontWeight.w700, color: p.ink),
+                figmaText(
+                  'Personal Details',
+                  size: 18,
+                  weight: FontWeight.w700,
+                  color: p.ink,
+                ),
                 const SizedBox(height: 4),
-                figmaText('Your name and motto travel with you across the app.',
-                    size: 13,
-                    weight: FontWeight.w400,
-                    lineHeight: 18,
-                    color: p.body),
+                figmaText(
+                  'Your name and motto travel with you across the app.',
+                  size: 13,
+                  weight: FontWeight.w400,
+                  lineHeight: 18,
+                  color: p.body,
+                ),
                 const SizedBox(height: 16),
                 TextField(
                   controller: nameCtrl,
@@ -584,8 +708,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
                     filled: true,
                     fillColor: p.canvas,
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide.none),
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -599,8 +724,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
                     filled: true,
                     fillColor: p.canvas,
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide.none),
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -614,10 +740,12 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
                       borderRadius: BorderRadius.circular(26),
                       onTap: () => Navigator.of(ctx).pop(true),
                       child: Center(
-                        child: figmaText('Save',
-                            size: 15,
-                            weight: FontWeight.w700,
-                            color: Colors.white),
+                        child: figmaText(
+                          'Save',
+                          size: 15,
+                          weight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -631,7 +759,9 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
     if (saved == true) {
       final name = nameCtrl.text.trim();
       final motto = mottoCtrl.text.trim();
-      await ref.read(profileInfoProvider.notifier).set(
+      await ref
+          .read(profileInfoProvider.notifier)
+          .set(
             name: name.isEmpty ? null : name,
             motto: motto.isEmpty ? null : motto,
           );
@@ -663,51 +793,61 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
           color: p.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.85),
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+        ),
         child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            figmaText('Language',
-                size: 18, weight: FontWeight.w700, color: p.ink),
-            const SizedBox(height: 12),
-            for (final (code, native, english) in options)
-              InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () {
-                  ref.read(localeProvider.notifier).setLanguage(code);
-                  Navigator.of(ctx).pop();
-                },
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: figmaText(native,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              figmaText(
+                'Language',
+                size: 18,
+                weight: FontWeight.w700,
+                color: p.ink,
+              ),
+              const SizedBox(height: 12),
+              for (final (code, native, english) in options)
+                InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    ref.read(localeProvider.notifier).setLanguage(code);
+                    Navigator.of(ctx).pop();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 4,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: figmaText(
+                            native,
                             size: 15,
                             translate: false,
                             weight: current == code
                                 ? FontWeight.w700
                                 : FontWeight.w400,
-                            color: p.ink),
-                      ),
-                      if (current == code)
-                        Icon(Icons.check_rounded, color: p.ember, size: 20),
-                    ],
+                            color: p.ink,
+                          ),
+                        ),
+                        if (current == code)
+                          Icon(Icons.check_rounded, color: p.ember, size: 20),
+                      ],
+                    ),
                   ),
                 ),
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(tr('Close')),
+                ),
               ),
-            const SizedBox(height: 4),
-            Center(
-              child: TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(tr('Close')),
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
@@ -728,15 +868,28 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            figmaText('The Ritual Guide',
-                size: 18, weight: FontWeight.w700, color: p.ink),
+            figmaText(
+              'The Ritual Guide',
+              size: 18,
+              weight: FontWeight.w700,
+              color: p.ink,
+            ),
             const SizedBox(height: 14),
-            _guideStep('1', 'Ignite',
-                'Name one small ritual, pick its symbol and a daily target.'),
-            _guideStep('2', 'Track',
-                'Tap the circle on the days you keep the promise — one tap per habit.'),
-            _guideStep('3', 'Stack',
-                'Tie each ritual to something you already do, and let streaks compound.'),
+            _guideStep(
+              '1',
+              'Ignite',
+              'Name one small ritual, pick its symbol and a daily target.',
+            ),
+            _guideStep(
+              '2',
+              'Track',
+              'Tap the circle on the days you keep the promise — one tap per habit.',
+            ),
+            _guideStep(
+              '3',
+              'Stack',
+              'Tie each ritual to something you already do, and let streaks compound.',
+            ),
             const SizedBox(height: 4),
             Center(
               child: TextButton(
@@ -756,10 +909,13 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       context: _navKey.currentContext!,
       builder: (ctx) => AlertDialog(
         backgroundColor: p.surface,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: figmaText('Password recovery',
-            size: 18, weight: FontWeight.w700, color: p.ink),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: figmaText(
+          'Password recovery',
+          size: 18,
+          weight: FontWeight.w700,
+          color: p.ink,
+        ),
         content: figmaText(
           'Your account lives on this device for now. Password recovery '
           'arrives together with Spark Cloud accounts ☁️',
@@ -779,40 +935,45 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
   }
 
   Widget _guideStep(String number, String title, String body) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 26,
-              height: 26,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: p.ember.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: figmaText(number,
-                  size: 12, weight: FontWeight.w700, color: p.emberDeep),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  figmaText(title,
-                      size: 14, weight: FontWeight.w700, color: p.ink),
-                  const SizedBox(height: 2),
-                  figmaText(body,
-                      size: 13,
-                      weight: FontWeight.w400,
-                      lineHeight: 18,
-                      color: p.body),
-                ],
-              ),
-            ),
-          ],
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 26,
+          height: 26,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: p.ember.withValues(alpha: 0.12),
+            shape: BoxShape.circle,
+          ),
+          child: figmaText(
+            number,
+            size: 12,
+            weight: FontWeight.w700,
+            color: p.emberDeep,
+          ),
         ),
-      );
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              figmaText(title, size: 14, weight: FontWeight.w700, color: p.ink),
+              const SizedBox(height: 2),
+              figmaText(
+                body,
+                size: 13,
+                weight: FontWeight.w400,
+                lineHeight: 18,
+                color: p.body,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 
   /// Dialog: what Daily Spark is, honestly.
   void _showAboutSpark() {
@@ -820,10 +981,13 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       context: _navKey.currentContext!,
       builder: (ctx) => AlertDialog(
         backgroundColor: p.surface,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: figmaText('Daily Spark',
-            size: 18, weight: FontWeight.w700, color: p.ink),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: figmaText(
+          'Daily Spark',
+          size: 18,
+          weight: FontWeight.w700,
+          color: p.ink,
+        ),
         content: figmaText(
           'Version 2.4.0\n\nA local-first ritual companion: your habits, '
           'streaks and spark live on this device. Accounts and cloud '
@@ -845,11 +1009,15 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(calendarDayProvider); // Refresh visible dates after midnight/resume.
+    ref.watch(
+      calendarDayProvider,
+    ); // Refresh visible dates after midnight/resume.
     // Adopt the persisted theme once it loads (?theme=… still forces it).
     ref.listen(habitsProvider, (_, __) => _queueReminderSync());
-    ref.listen(habitSaveFailureProvider, (_, __) =>
-        _toast('Could not save your habit changes. Please try again.'));
+    ref.listen(
+      habitSaveFailureProvider,
+      (_, __) => _toast('Could not save your habit changes. Please try again.'),
+    );
     ref.listen(localeProvider, (_, __) => _queueReminderSync());
     ref.listen(settingsProvider, (prev, next) {
       _queueReminderSync();
@@ -878,156 +1046,197 @@ class _PreviewShellState extends ConsumerState<PreviewShell> with WidgetsBinding
       themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
       builder: (context, child) => SparkThemeScope(
         palette: palette,
-        child: Stack(children: [
-          child ?? const SizedBox.shrink(),
-          if (sparkCharacterEnabled && _mainStages.contains(_stage) && MediaQuery.viewInsetsOf(context).bottom == 0)
-            ValueListenableBuilder<bool>(valueListenable: _popupOpen,
-              builder: (context, open, _) => open || _stage == _Stage.habitDetails ? const SizedBox.shrink() : SparkPet(progressBar: _stage == _Stage.progress)),
-        ]),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth.clamp(0.0, 480.0);
+            final media = MediaQuery.of(context);
+            return ColoredBox(
+              color: palette.canvas,
+              child: Center(
+                child: SizedBox(
+                  width: width,
+                  height: constraints.maxHeight,
+                  child: MediaQuery(
+                    data: media.copyWith(
+                      size: Size(width, constraints.maxHeight),
+                    ),
+                    child: Stack(
+                      children: [
+                        child ?? const SizedBox.shrink(),
+                        if (sparkCharacterEnabled &&
+                            _mainStages.contains(_stage) &&
+                            MediaQuery.viewInsetsOf(context).bottom == 0)
+                          ValueListenableBuilder<bool>(
+                            valueListenable: _popupOpen,
+                            builder: (context, open, _) =>
+                                open || _stage == _Stage.habitDetails
+                                ? const SizedBox.shrink()
+                                : SparkPet(
+                                    progressBar: _stage == _Stage.progress,
+                                  ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ),
       home: switch (_stage) {
-        _Stage.splash => SplashScreen(onTap: () {
+        _Stage.splash => SplashScreen(
+          onTap: () {
             final signedIn = ref.read(authProvider).signedIn;
             _go(signedIn ? _Stage.home : _Stage.onboarding);
-          }),
+          },
+        ),
         _Stage.onboarding => OnboardingScreen(
-            initialPage: _initialPage,
-            onSkip: () => _go(_Stage.welcome),
-            onFinished: () => _go(_Stage.welcome),
-            onFooterLogin: () => _go(_Stage.welcome),
-          ),
+          initialPage: _initialPage,
+          onSkip: () => _go(_Stage.welcome),
+          onFinished: () => _go(_Stage.welcome),
+          onFooterLogin: () => _go(_Stage.welcome),
+        ),
         _Stage.welcome => WelcomeScreen(
-            onGetStarted: () => _go(_Stage.signUp),
-            onLogin: () => _go(_Stage.login),
-            onGuest: _submitGuest,
-          ),
+          onGetStarted: () => _go(_Stage.signUp),
+          onLogin: () => _go(_Stage.login),
+          onGuest: _submitGuest,
+        ),
         _Stage.login => LoginScreen(
-            obscurePassword: _obscurePassword,
-            emailController: _loginEmail,
-            passwordController: _loginPass,
-            emailError: _loginEmailError,
-            passwordError: _loginPassError,
-            onBack: () => _go(_Stage.welcome),
-            onForgotPassword: _showForgotDialog,
-            onTogglePasswordVisibility: () =>
-                setState(() => _obscurePassword = !_obscurePassword),
-            onLogin: _submitLogin,
-            onGuest: _submitGuest,
-            onSignUp: () => _go(_Stage.signUp),
-          ),
+          obscurePassword: _obscurePassword,
+          emailController: _loginEmail,
+          passwordController: _loginPass,
+          emailError: _loginEmailError,
+          passwordError: _loginPassError,
+          onBack: () => _go(_Stage.welcome),
+          onForgotPassword: _showForgotDialog,
+          onTogglePasswordVisibility: () =>
+              setState(() => _obscurePassword = !_obscurePassword),
+          onLogin: _submitLogin,
+          onGuest: _submitGuest,
+          onSignUp: () => _go(_Stage.signUp),
+        ),
         _Stage.signUp => SignUpScreen(
-            obscurePassword: _obscurePassword,
-            nameController: _suName,
-            emailController: _suEmail,
-            passwordController: _suPass,
-            confirmController: _suConfirm,
-            nameError: _suNameError,
-            emailError: _suEmailError,
-            passwordError: _suPassError,
-            confirmError: _suConfirmError,
-            onBack: () => _go(_Stage.welcome),
-            onTogglePasswordVisibility: () =>
-                setState(() => _obscurePassword = !_obscurePassword),
-            onCreateAccount: _submitSignUp,
-            onGuest: _submitGuest,
-            onLogIn: () => _go(_Stage.login),
-          ),
+          obscurePassword: _obscurePassword,
+          nameController: _suName,
+          emailController: _suEmail,
+          passwordController: _suPass,
+          confirmController: _suConfirm,
+          nameError: _suNameError,
+          emailError: _suEmailError,
+          passwordError: _suPassError,
+          confirmError: _suConfirmError,
+          onBack: () => _go(_Stage.welcome),
+          onTogglePasswordVisibility: () =>
+              setState(() => _obscurePassword = !_obscurePassword),
+          onCreateAccount: _submitSignUp,
+          onGuest: _submitGuest,
+          onLogIn: () => _go(_Stage.login),
+        ),
         _Stage.home => HomeScreen(
-            userName: ref.watch(userNameProvider),
-            onProfile: () => _go(_Stage.profile),
-            onHabitTap: _openDetails,
-            onNewRitual: _newHabit,
-            onNavTap: (i) => switch (i) {
-              1 => _go(_Stage.habits),
-              2 => _go(_Stage.progress),
-              3 => _go(_Stage.profile),
-              _ => _noop(),
-            },
-          ),
+          userName: ref.watch(userNameProvider),
+          onProfile: () => _go(_Stage.profile),
+          onHabitTap: _openDetails,
+          onNewRitual: _newHabit,
+          onNavTap: (i) => switch (i) {
+            1 => _go(_Stage.habits),
+            2 => _go(_Stage.progress),
+            3 => _go(_Stage.profile),
+            _ => _noop(),
+          },
+        ),
         _Stage.habits => HabitsScreen(
-            onProfile: () => _go(_Stage.profile),
-            onHabitTap: _openDetails,
-            onCreateHabit: _newHabit,
-            onNavTap: (i) => switch (i) {
-              0 => _go(_Stage.home),
-              2 => _go(_Stage.progress),
-              3 => _go(_Stage.profile),
-              _ => _noop(),
-            },
-          ),
+          onProfile: () => _go(_Stage.profile),
+          onHabitTap: _openDetails,
+          onCreateHabit: _newHabit,
+          onNavTap: (i) => switch (i) {
+            0 => _go(_Stage.home),
+            2 => _go(_Stage.progress),
+            3 => _go(_Stage.profile),
+            _ => _noop(),
+          },
+        ),
         _Stage.habitDetails => HabitDetailsScreen(
-            onBack: _back,
-            onEdit: _editCurrentHabit,
-            onAvatar: () => _go(_Stage.profile),
-            onEditRitual: _editCurrentHabit,
-            onCreateHabit: _newHabit,
-          ),
+          onBack: _back,
+          onEdit: _editCurrentHabit,
+          onAvatar: () => _go(_Stage.profile),
+          onEditRitual: _editCurrentHabit,
+          onCreateHabit: _newHabit,
+        ),
         _Stage.addHabit => AddHabitScreen(
-            key: ValueKey('add-${ref.watch(editingHabitIdProvider)}'),
-            onClose: _back,
-            onAvatar: () => _go(_Stage.profile),
-            onSaved: (habit) {
-              if (habit.reminderTime != null && ref.read(settingsProvider).remindersOn) {
-                _enableReminders();
-              }
-              final editing = ref.read(editingHabitIdProvider) != null;
-              _messengerKey.currentState
-                ?..clearSnackBars()
-                ..showSnackBar(SnackBar(content: HabitSentence(
-                  template: editing ? '{title} updated ✦' : '{title} ignited ✦',
-                  title: habit.title,
-                )));
-              // Edits return to where they were opened from (details/list);
-              // a new habit lands on the Habits list so it is visible at once.
-              if (editing) {
-                _back();
-              } else {
-                _go(_Stage.habits);
-              }
-            },
-            onDiscard: _back,
-          ),
+          key: ValueKey('add-${ref.watch(editingHabitIdProvider)}'),
+          onClose: _back,
+          onAvatar: () => _go(_Stage.profile),
+          onSaved: (habit) {
+            if (habit.reminderTime != null &&
+                ref.read(settingsProvider).remindersOn) {
+              _enableReminders();
+            }
+            final editing = ref.read(editingHabitIdProvider) != null;
+            _messengerKey.currentState
+              ?..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(
+                  content: HabitSentence(
+                    template: editing
+                        ? '{title} updated ✦'
+                        : '{title} ignited ✦',
+                    title: habit.title,
+                  ),
+                ),
+              );
+            // Edits return to where they were opened from (details/list);
+            // a new habit lands on the Habits list so it is visible at once.
+            if (editing) {
+              _back();
+            } else {
+              _go(_Stage.habits);
+            }
+          },
+          onDiscard: _back,
+        ),
         _Stage.profile => ProfileScreen(
-            themeDark: _isDark,
-            remindersOn: ref.watch(settingsProvider.select((s) => s.remindersOn)),
-            soundOn: ref.watch(settingsProvider.select((s) => s.soundOn)),
-            sparkAlertsWanted: ref.watch(sparkAlertPreferenceProvider).wanted,
-            syncLabel: 'Local',
-            syncSubtitle: 'Stored on this device · private & safe',
-            onShare: _shareApp,
-            onEdit: _showProfileSheet,
-            onAvatarTap: _showAvatarSheet,
-            onStatTap: (_) => _go(_Stage.progress),
-            onPersonalDetails: _showProfileSheet,
-            onCloudSync: () => _toast(
-                'Your data lives on this device for now — Spark Cloud arrives with accounts ☁️'),
-            onToggleReminders: _setReminders,
-            onToggleSound: (v) => ref.read(settingsProvider.notifier).setSound(v),
-            onToggleSparkAlerts: _setSparkAlertsPreference,
-            onAppearance: _toggleTheme,
-            onLanguage: _showLanguageSheet,
-            onGuide: _showGuideSheet,
-            onAbout: _showAboutSpark,
-            onLogOut: _logout,
-            onNavTap: (i) => switch (i) {
-              0 => _go(_Stage.home),
-              1 => _go(_Stage.habits),
-              2 => _go(_Stage.progress),
-              _ => _noop(),
-            },
+          themeDark: _isDark,
+          remindersOn: ref.watch(settingsProvider.select((s) => s.remindersOn)),
+          soundOn: ref.watch(settingsProvider.select((s) => s.soundOn)),
+          sparkAlertsWanted: ref.watch(sparkAlertPreferenceProvider).wanted,
+          syncLabel: 'Local',
+          syncSubtitle: 'Stored on this device · private & safe',
+          onShare: _shareApp,
+          onEdit: _showProfileSheet,
+          onAvatarTap: _showAvatarSheet,
+          onStatTap: (_) => _go(_Stage.progress),
+          onPersonalDetails: _showProfileSheet,
+          onCloudSync: () => _toast(
+            'Your data lives on this device for now — Spark Cloud arrives with accounts ☁️',
           ),
+          onToggleReminders: _setReminders,
+          onToggleSound: (v) => ref.read(settingsProvider.notifier).setSound(v),
+          onToggleSparkAlerts: _setSparkAlertsPreference,
+          onAppearance: _toggleTheme,
+          onLanguage: _showLanguageSheet,
+          onGuide: _showGuideSheet,
+          onAbout: _showAboutSpark,
+          onLogOut: _logout,
+          onNavTap: (i) => switch (i) {
+            0 => _go(_Stage.home),
+            1 => _go(_Stage.habits),
+            2 => _go(_Stage.progress),
+            _ => _noop(),
+          },
+        ),
         _Stage.progress => ProgressScreen(
-            onProfile: () => _go(_Stage.profile),
-            onBell: () =>
-                _toast('Set a reminder time when you create or edit a habit. 🔔'),
-            onShare: _shareApp,
-            onNavTap: (i) => switch (i) {
-              0 => _go(_Stage.home),
-              1 => _go(_Stage.habits),
-              3 => _go(_Stage.profile),
-              _ => _noop(),
-            },
-          ),
+          onProfile: () => _go(_Stage.profile),
+          onBell: () =>
+              _toast('Set a reminder time when you create or edit a habit. 🔔'),
+          onShare: _shareApp,
+          onNavTap: (i) => switch (i) {
+            0 => _go(_Stage.home),
+            1 => _go(_Stage.habits),
+            3 => _go(_Stage.profile),
+            _ => _noop(),
+          },
+        ),
       },
     );
   }

@@ -195,9 +195,9 @@ class SignUpScreen extends StatelessWidget {
                       height: 16 * s,
                       child: Row(
                         children: [
-                          _Label(text: 'CONFIRM PASSWORD', scale: s),
-                          Spacer(),
-                          Container(
+                          Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: _Label(text: 'CONFIRM PASSWORD', scale: s))),
+                          SizedBox(width: 8 * s),
+                          Flexible(child: Container(
                             height: 16 * s,
                             padding: EdgeInsets.symmetric(horizontal: 8 * s),
                             decoration: BoxDecoration(
@@ -217,17 +217,17 @@ class SignUpScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: 4 * s),
-                                figmaText(
+                                Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: figmaText(
                                   'Passwords match',
                                   size: 10 * s,
                                   weight: FontWeight.w500,
                                   letterSpacing: 0.4 * s,
                                   lineHeight: 12 * s,
                                   color: p.pine,
-                                ),
+                                ))),
                               ],
                             ),
-                          ),
+                          )),
                         ],
                       ),
                     ),
@@ -261,10 +261,9 @@ class SignUpScreen extends StatelessWidget {
                     _GuestButton(scale: s, onTap: onGuest),
                     SizedBox(height: 32 * s),
                     Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           figmaText(
                             'Already have an account? ',
@@ -478,7 +477,7 @@ class _MotivationPill extends StatelessWidget {
             ),
           ),
           SizedBox(width: 10 * s),
-          Column(
+          Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -499,7 +498,7 @@ class _MotivationPill extends StatelessWidget {
                 color: p.body,
               ),
             ],
-          ),
+          ))),
         ],
       ),
     );

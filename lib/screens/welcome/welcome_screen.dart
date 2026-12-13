@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'package:daily_spark/design_system/theme/spark_palette.dart';
 
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 
 /// PURE UI — Welcome & authentication choice.
 /// No routing, no state: the parent decides what each button means.
@@ -38,111 +39,125 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: _canvas,
       body: SafeArea(
-        child: Column(
-          children: [
-            // ── Brand + welcome copy ────────────────────────────────
-            Padding(
-              padding: EdgeInsets.fromLTRB(16 * s, 4 * s, 16 * s, 0),
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Column(
                 children: [
-                  _Emblem(scale: s),
-                  SizedBox(height: 4 * s),
-                  _WelcomeChip(scale: s),
-                  SizedBox(height: 8 * s),
-                  figmaText(
-                    'Make every day count.',
-                    size: 26 * s,
-                    weight: FontWeight.w600,
-                    letterSpacing: -0.65 * s,
-                    lineHeight: 32 * s,
-                    color: _ink,
-                    align: TextAlign.center,
-                  ),
-                  SizedBox(height: 5 * s),
+                  // ── Brand + welcome copy ────────────────────────────────
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 39 * s),
-                    child: figmaText(
-                      'Build habits, stay consistent, and see your progress grow.',
-                      size: 14 * s,
-                      weight: FontWeight.w400,
-                      lineHeight: 22.75 * s,
-                      color: _brown,
-                      align: TextAlign.center,
+                    padding: EdgeInsets.fromLTRB(16 * s, 4 * s, 16 * s, 0),
+                    child: Column(
+                      children: [
+                        _Emblem(scale: s),
+                        SizedBox(height: 4 * s),
+                        _WelcomeChip(scale: s),
+                        SizedBox(height: 8 * s),
+                        figmaText(
+                          'Make every day count.',
+                          size: 26 * s,
+                          weight: FontWeight.w600,
+                          letterSpacing: -0.65 * s,
+                          lineHeight: 32 * s,
+                          color: _ink,
+                          align: TextAlign.center,
+                        ),
+                        SizedBox(height: 5 * s),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 39 * s),
+                          child: figmaText(
+                            'Build habits, stay consistent, and see your progress grow.',
+                            size: 14 * s,
+                            weight: FontWeight.w400,
+                            lineHeight: 22.75 * s,
+                            color: _brown,
+                            align: TextAlign.center,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+
+                  // ── Centre visual ───────────────────────────────────────
+                  SizedBox(
+                    height: (constraints.maxHeight - 430 * s).clamp(
+                      150.0 * s,
+                      412.0 * s,
+                    ),
+                    child: Center(
+                      child: Transform.translate(
+                        offset: Offset(0, -4 * s),
+                        child: SizedBox(
+                          width: 358 * s,
+                          height: 412 * s,
+                          child: const FittedBox(child: _CentreVisual()),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // ── Authentication actions ──────────────────────────────
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16 * s),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 8 * s),
+                        _PrimaryCta(scale: s, onTap: onGetStarted),
+                        SizedBox(height: 12 * s),
+                        _SecondaryCta(scale: s, onTap: onLogin),
+                        SizedBox(height: 12 * s),
+                        _GuestEntry(scale: s, onTap: onGuest),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 12 * s),
+
+                  // ── Legal note ──────────────────────────────────────────
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 30 * s),
+                    child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        style: TextStyle(
+                          fontFamily: 'PlusJakartaSans',
+                          fontFamilyFallback: const ['IBMPlexSansArabic'],
+                          fontSize: 12 * s,
+                          height: 16 / 12,
+                          letterSpacing: 0.12 * s,
+                          color: _brown,
+                          decoration: TextDecoration.none,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: tr('By continuing, you agree to our '),
+                          ),
+                          TextSpan(
+                            text: tr('Terms of Service'),
+                            style: TextStyle(
+                              color: _ink,
+                              decoration: TextDecoration.underline,
+                              decorationColor: _ink.withValues(alpha: 0.5),
+                            ),
+                          ),
+                          TextSpan(text: tr(' & ')),
+                          TextSpan(
+                            text: tr('Privacy Policy'),
+                            style: TextStyle(
+                              color: _ink,
+                              decoration: TextDecoration.underline,
+                              decorationColor: _ink.withValues(alpha: 0.5),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 32 * s),
                 ],
               ),
             ),
-
-            // ── Centre visual ───────────────────────────────────────
-            Expanded(
-              child: Center(
-                child: Transform.translate(
-                  offset: Offset(0, -4 * s),
-                  child: SizedBox(
-                    width: 358 * s,
-                    height: 412 * s,
-                    child: const FittedBox(child: _CentreVisual()),
-                  ),
-                ),
-              ),
-            ),
-
-            // ── Authentication actions ──────────────────────────────
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16 * s),
-              child: Column(
-                children: [
-                  SizedBox(height: 8 * s),
-                  _PrimaryCta(scale: s, onTap: onGetStarted),
-                  SizedBox(height: 12 * s),
-                  _SecondaryCta(scale: s, onTap: onLogin),
-                  SizedBox(height: 12 * s),
-                  _GuestEntry(scale: s, onTap: onGuest),
-                ],
-              ),
-            ),
-            SizedBox(height: 12 * s),
-
-            // ── Legal note ──────────────────────────────────────────
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30 * s),
-              child: RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: TextStyle(
-                    fontFamily: 'PlusJakartaSans', fontFamilyFallback: const ['IBMPlexSansArabic'],
-                    fontSize: 12 * s,
-                    height: 16 / 12,
-                    letterSpacing: 0.12 * s,
-                    color: _brown,
-                    decoration: TextDecoration.none,
-                  ),
-                  children: [
-                    TextSpan(text: tr('By continuing, you agree to our ')),
-                    TextSpan(
-                      text: tr('Terms of Service'),
-                      style: TextStyle(
-                        color: _ink,
-                        decoration: TextDecoration.underline,
-                        decorationColor: _ink.withValues(alpha: 0.5),
-                      ),
-                    ),
-                    TextSpan(text: tr(' & ')),
-                    TextSpan(
-                      text: tr('Privacy Policy'),
-                      style: TextStyle(
-                        color: _ink,
-                        decoration: TextDecoration.underline,
-                        decorationColor: _ink.withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(height: 32 * s),
-          ],
+          ),
         ),
       ),
     );
@@ -208,7 +223,8 @@ class _Emblem extends StatelessWidget {
                       Text(
                         tr('Daily Spark'),
                         style: TextStyle(
-                          fontFamily: 'PlusJakartaSans', fontFamilyFallback: const ['IBMPlexSansArabic'],
+                          fontFamily: 'PlusJakartaSans',
+                          fontFamilyFallback: const ['IBMPlexSansArabic'],
                           fontSize: 6.4,
                           height: 1.1,
                           fontWeight: FontWeight.w700,
@@ -237,7 +253,10 @@ class _WelcomeChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12 * scale, vertical: 4 * scale),
+      padding: EdgeInsets.symmetric(
+        horizontal: 12 * scale,
+        vertical: 4 * scale,
+      ),
       decoration: BoxDecoration(
         color: p.emberTile,
         borderRadius: BorderRadius.circular(9999),
@@ -327,8 +346,11 @@ class _CentreVisual extends StatelessWidget {
                             size: const Size(64, 64),
                             painter: _MiniRingsPainter(),
                           ),
-                          Icon(Icons.local_fire_department_rounded,
-                              size: 15, color: WelcomeScreen._ember),
+                          Icon(
+                            Icons.local_fire_department_rounded,
+                            size: 15,
+                            color: WelcomeScreen._ember,
+                          ),
                         ],
                       ),
                     ),
@@ -430,35 +452,35 @@ class _CentreVisual extends StatelessWidget {
             child: Transform.rotate(
               angle: 0.017453,
               child: Container(
-              width: 156,
-              height: 24.5,
-              decoration: BoxDecoration(
-                color: p.emberTile,
-                borderRadius: BorderRadius.circular(9999),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 2,
-                    offset: Offset(0, 1),
-                  ),
-                ],
+                width: 156,
+                height: 24.5,
+                decoration: BoxDecoration(
+                  color: p.emberTile,
+                  borderRadius: BorderRadius.circular(9999),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 2,
+                      offset: Offset(0, 1),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    const SizedBox(width: 12),
+                    Icon(Icons.bolt_rounded, size: 13, color: p.emberDark),
+                    SizedBox(width: 6),
+                    Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: figmaText(
+                      'Momentum Unleashed',
+                      size: 10,
+                      weight: FontWeight.w600,
+                      letterSpacing: 0.4,
+                      lineHeight: 12,
+                      color: p.emberDark,
+                    ))),
+                  ],
+                ),
               ),
-              child: Row(
-                children: [
-                  const SizedBox(width: 12),
-                  Icon(Icons.bolt_rounded, size: 13, color: p.emberDark),
-                  SizedBox(width: 6),
-                  figmaText(
-                    'Momentum Unleashed',
-                    size: 10,
-                    weight: FontWeight.w600,
-                    letterSpacing: 0.4,
-                    lineHeight: 12,
-                    color: p.emberDark,
-                  ),
-                ],
-              ),
-            ),
             ),
           ),
         ],
@@ -467,10 +489,10 @@ class _CentreVisual extends StatelessWidget {
   }
 
   Widget _circle(double size, Color color) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  );
 
   Widget _floatBadge({
     required double width,
@@ -499,13 +521,18 @@ class _CentreVisual extends StatelessWidget {
         children: [
           Icon(icon, size: 12, color: iconColor),
           const SizedBox(width: 5),
-          figmaText(
-            label,
-            size: 10,
-            weight: FontWeight.w600,
-            letterSpacing: 0.4,
-            lineHeight: 12,
-            color: WelcomeScreen._ink,
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: figmaText(
+                label,
+                size: 10,
+                weight: FontWeight.w600,
+                letterSpacing: 0.4,
+                lineHeight: 12,
+                color: WelcomeScreen._ink,
+              ),
+            ),
           ),
         ],
       ),
@@ -552,7 +579,13 @@ class _MiniRingsPainter extends CustomPainter {
     );
 
     // Outer — deep ember
-    ring(radius: 26.5, stroke: 5, color: p.emberDeep, startDeg: 240, sweepDeg: 330);
+    ring(
+      radius: 26.5,
+      stroke: 5,
+      color: p.emberDeep,
+      startDeg: 240,
+      sweepDeg: 330,
+    );
     // Inner — sage
     ring(radius: 19, stroke: 4, color: p.sage, startDeg: 250, sweepDeg: 320);
   }
@@ -606,7 +639,11 @@ class _PrimaryCta extends StatelessWidget {
               color: p.surface,
             ),
             SizedBox(width: 8 * s),
-            Icon(Icons.arrow_forward_rounded, size: 14 * s, color: Colors.white),
+            Icon(
+              Icons.arrow_forward_rounded,
+              size: 14 * s,
+              color: Colors.white,
+            ),
           ],
         ),
       ),
@@ -685,8 +722,11 @@ class _GuestEntry extends StatelessWidget {
                 color: p.bone,
                 borderRadius: BorderRadius.circular(8 * s),
               ),
-              child: Icon(Icons.explore_outlined,
-                  size: 16 * s, color: WelcomeScreen._brown),
+              child: Icon(
+                Icons.explore_outlined,
+                size: 16 * s,
+                color: WelcomeScreen._brown,
+              ),
             ),
             SizedBox(width: 12 * s),
             Column(
@@ -712,8 +752,11 @@ class _GuestEntry extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            Icon(Icons.chevron_right_rounded,
-                size: 18 * s, color: WelcomeScreen._brown),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18 * s,
+              color: WelcomeScreen._brown,
+            ),
           ],
         ),
       ),

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:daily_spark/design_system/theme/spark_palette.dart';
 
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 
 /// Profile · Habit statistics tile — Figma 114 × 96, r16.
 class StatTile extends StatelessWidget {
@@ -29,7 +30,6 @@ class StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = scale;
     return Container(
-      width: 114 * s,
       height: 96 * s,
       decoration: BoxDecoration(
         color: p.surface,
@@ -45,16 +45,19 @@ class StatTile extends StatelessWidget {
       child: Stack(
         children: [
           Positioned(
-            left: 43 * s,
+            left: 0,
+            right: 0,
             top: 14 * s,
-            child: Container(
-              width: 28 * s,
-              height: 28 * s,
-              decoration: BoxDecoration(
-                color: overlayColor,
-                shape: BoxShape.circle,
+            child: Center(
+              child: Container(
+                width: 28 * s,
+                height: 28 * s,
+                decoration: BoxDecoration(
+                  color: overlayColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 14 * s, color: iconColor),
               ),
-              child: Icon(icon, size: 14 * s, color: iconColor),
             ),
           ),
           Positioned(
@@ -77,13 +80,16 @@ class StatTile extends StatelessWidget {
             right: 0,
             top: 67 * s,
             child: Center(
-              child: figmaText(
-                label,
-                size: 10 * s,
-                weight: FontWeight.w600,
-                letterSpacing: 0.4 * s,
-                lineHeight: 12 * s,
-                color: p.body,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: figmaText(
+                  label,
+                  size: 10 * s,
+                  weight: FontWeight.w600,
+                  letterSpacing: 0.4 * s,
+                  lineHeight: 12 * s,
+                  color: p.body,
+                ),
               ),
             ),
           ),
@@ -142,8 +148,7 @@ class LevelCard extends StatelessWidget {
                   width: 24.5 * s,
                   height: 24.5 * s,
                   child: CustomPaint(
-                    painter:
-                        StarburstBadgePainter(color: p.ember),
+                    painter: StarburstBadgePainter(color: p.ember),
                   ),
                 ),
               ),
@@ -225,7 +230,6 @@ class LevelCard extends StatelessWidget {
     );
   }
 }
-
 
 /// Figma's "level" glyph: an 8-point starburst badge with a white star inside.
 class StarburstBadgePainter extends CustomPainter {

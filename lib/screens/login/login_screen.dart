@@ -177,10 +177,9 @@ class LoginScreen extends StatelessWidget {
                     _GuestButton(scale: s, onTap: onGuest),
                     SizedBox(height: 38 * s),
                     Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           figmaText(
                             'Don\u2019t have an account? ',
@@ -369,7 +368,7 @@ class _StreakBanner extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12 * s),
-          Column(
+          Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -388,7 +387,7 @@ class _StreakBanner extends StatelessWidget {
                 color: p.ochre,
               ),
             ],
-          ),
+          ))),
         ],
       ),
     );

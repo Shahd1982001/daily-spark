@@ -6,7 +6,8 @@ import 'package:daily_spark/design_system/theme/spark_palette.dart';
 
 import 'package:daily_spark/design_system/widgets/app_bottom_nav.dart';
 import 'package:daily_spark/design_system/widgets/app_top_bar.dart';
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 import 'package:daily_spark/screens/profile/widgets/profile_identity_card.dart';
 import 'package:daily_spark/screens/profile/widgets/settings_group.dart';
 import 'package:daily_spark/screens/profile/widgets/stat_tile.dart';
@@ -122,7 +123,8 @@ class ProfileScreen extends ConsumerWidget {
                         ProfileIdentityCard(
                           scale: s,
                           name: name ?? 'Your Journey',
-                          bio: motto ??
+                          bio:
+                              motto ??
                               (hasData
                                   ? 'Building better habits, one deliberate day at a time.'
                                   : 'Add your first ritual and this page starts telling your story.'),
@@ -136,34 +138,39 @@ class ProfileScreen extends ConsumerWidget {
                         SizedBox(height: 24 * s),
                         Row(
                           children: [
-                            StatTile(
-                              scale: s,
-                              value: tr('{n}d', {'n': '$streak'}),
-                              label: 'Streak',
-                              icon: Icons.local_fire_department_rounded,
-                              iconColor: p.emberDeep,
-                              overlayColor:
-                                  p.emberDeep.withValues(alpha: 0.10),
+                            Expanded(
+                              child: StatTile(
+                                scale: s,
+                                value: tr('{n}d', {'n': '$streak'}),
+                                label: 'Streak',
+                                icon: Icons.local_fire_department_rounded,
+                                iconColor: p.emberDeep,
+                                overlayColor: p.emberDeep.withValues(
+                                  alpha: 0.10,
+                                ),
+                              ),
                             ),
                             SizedBox(width: 8 * s),
-                            StatTile(
-                              scale: s,
-                              value: '$completed',
-                              label: 'Completed',
-                              icon: Icons.check_circle_rounded,
-                              iconColor: p.sage,
-                              overlayColor:
-                                  p.sage.withValues(alpha: 0.10),
+                            Expanded(
+                              child: StatTile(
+                                scale: s,
+                                value: '$completed',
+                                label: 'Completed',
+                                icon: Icons.check_circle_rounded,
+                                iconColor: p.sage,
+                                overlayColor: p.sage.withValues(alpha: 0.10),
+                              ),
                             ),
                             SizedBox(width: 8 * s),
-                            StatTile(
-                              scale: s,
-                              value: '$activeHabits',
-                              label: 'Active Habits',
-                              icon: Icons.format_list_bulleted_rounded,
-                              iconColor: p.ochre,
-                              overlayColor:
-                                  p.gold.withValues(alpha: 0.30),
+                            Expanded(
+                              child: StatTile(
+                                scale: s,
+                                value: '$activeHabits',
+                                label: 'Active Habits',
+                                icon: Icons.format_list_bulleted_rounded,
+                                iconColor: p.ochre,
+                                overlayColor: p.gold.withValues(alpha: 0.30),
+                              ),
                             ),
                           ],
                         ),
@@ -197,8 +204,7 @@ class ProfileScreen extends ConsumerWidget {
                               subtitle: syncSubtitle,
                               height: 71,
                               valuePill: syncLabel,
-                              valuePillColor:
-                                  p.sage.withValues(alpha: 0.10),
+                              valuePillColor: p.sage.withValues(alpha: 0.10),
                               onTap: onCloudSync,
                             ),
                           ],
@@ -218,15 +224,16 @@ class ProfileScreen extends ConsumerWidget {
                               switchValue: remindersOn,
                               onToggle: onToggleReminders,
                             ),
-                            if (sparkCharacterEnabled) SettingsRow(
-                              scale: s,
-                              icon: Icons.auto_awesome_rounded,
-                              title: 'Spark late alerts',
-                              subtitle: 'Coming soon · your choice is saved on this device',
-                              height: 71,
-                              switchValue: sparkAlertsWanted,
-                              onToggle: onToggleSparkAlerts,
-                            ),
+                            if (sparkCharacterEnabled)
+                              SettingsRow(
+                                scale: s,
+                                icon: Icons.auto_awesome_rounded,
+                                title: 'Spark late alerts',
+                                subtitle: 'Coming soon · your choice is saved on this device',
+                                height: 71,
+                                switchValue: sparkAlertsWanted,
+                                onToggle: onToggleSparkAlerts,
+                              ),
                             SettingsRow(
                               scale: s,
                               icon: Icons.vibration_rounded,
@@ -251,7 +258,11 @@ class ProfileScreen extends ConsumerWidget {
                               icon: Icons.translate_rounded,
                               title: 'Language',
                               height: 69,
-                              value: Strings.languageNames[Strings.codeFor(Strings.locale)] ?? 'English',
+                              value:
+                                  Strings.languageNames[Strings.codeFor(
+                                    Strings.locale,
+                                  )] ??
+                                  'English',
                               onTap: onLanguage,
                             ),
                           ],
@@ -346,7 +357,9 @@ class ProfileScreen extends ConsumerWidget {
             left: 0,
             top: 20 * s,
             child: figmaText(
-              name == null ? tr('Your Journey') : tr("{name}'s Journey", {'name': name}),
+              name == null
+                  ? tr('Your Journey')
+                  : tr("{name}'s Journey", {'name': name}),
               translate: false,
               size: 18 * s,
               weight: FontWeight.w600,

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:daily_spark/design_system/theme/spark_palette.dart';
 
-import 'package:daily_spark/design_system/widgets/design_canvas.dart' show figmaText;
+import 'package:daily_spark/design_system/widgets/design_canvas.dart'
+    show figmaText;
 
 /// Floating bottom navigation shared by the app shell screens.
 /// Figma: 358 × 56 pill, 4 slots — the selected slot expands into a gradient pill.
@@ -93,13 +94,20 @@ class AppBottomNav extends StatelessWidget {
                         children: [
                           Icon(navIcons[i], size: 16 * s, color: Colors.white),
                           SizedBox(width: 5 * s),
-                          figmaText(
-                            labels[i],
-                            size: labelSize * s,
-                            weight: labelSize >= 12 ? FontWeight.w500 : FontWeight.w600,
-                            letterSpacing: (labelSize >= 12 ? 0 : 0.25) * s,
-                            lineHeight: (labelSize >= 12 ? 16 : 12) * s,
-                            color: Colors.white,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: figmaText(
+                                labels[i],
+                                size: labelSize * s,
+                                weight: labelSize >= 12
+                                    ? FontWeight.w500
+                                    : FontWeight.w600,
+                                letterSpacing: (labelSize >= 12 ? 0 : 0.25) * s,
+                                lineHeight: (labelSize >= 12 ? 16 : 12) * s,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ],
                       ),
