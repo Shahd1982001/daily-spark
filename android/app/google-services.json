@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "177105654277",
+    "project_id": "daily-spark-e6303",
+    "storage_bucket": "daily-spark-e6303.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:177105654277:android:51688c43424a053711c26c",
+        "android_client_info": {
+          "package_name": "com.dailyspark.daily_spark"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcQnYOUxaKJhWnLWJKJpe3uFFE7wkwHBI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

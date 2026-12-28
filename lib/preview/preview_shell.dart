@@ -905,6 +905,48 @@ class _PreviewShellState extends ConsumerState<PreviewShell>
 
   /// Honest note: recovery arrives with the cloud accounts.
   void _showForgotDialog() {
+    if (ref.read(firebaseAccountsEnabledProvider)) {
+      final email = _loginEmail.text.trim();
+      final error = validateEmail(email);
+      if (error != null) {
+        setState(() => _loginEmailError = error);
+        return;
+      }
+      showDialog<void>(
+        context: _navKey.currentContext!,
+        builder: (ctx) => AlertDialog(
+          title: Text(tr('Password recovery')),
+          content: Text(
+            tr('Send a password reset email to {email}?', {'email': email}),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr('Cancel')),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(ctx);
+                try {
+                  await ref
+                      .read(firebaseAccountServiceProvider)
+                      .sendPasswordReset(email);
+                  if (mounted)
+                    _toast(
+                      'If the address is registered, check your email for reset instructions.',
+                    );
+                } catch (_) {
+                  if (mounted)
+                    _toast('Could not send the reset email. Please try again.');
+                }
+              },
+              child: Text(tr('Send')),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
     showDialog<void>(
       context: _navKey.currentContext!,
       builder: (ctx) => AlertDialog(

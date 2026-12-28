@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/habit_data/snapshot {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId &&
+          request.auth.token.firebase.sign_in_provider != 'anonymous';
+      }
+      allow read: if isOwner();
+      allow create: if isOwner() &&
+        request.resource.data.keys().hasOnly(['version', 'payload', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['version', 'payload', 'updatedAt']) &&
+        request.resource.data.version == 1 &&
+        request.resource.data.payload is map &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if isOwner() &&
+        request.resource.data.keys().hasOnly(['version', 'payload', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['version', 'payload', 'updatedAt']) &&
+        request.resource.data.version is int &&
+        request.resource.data.version == resource.data.version + 1 &&
+        request.resource.data.payload is map &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}
